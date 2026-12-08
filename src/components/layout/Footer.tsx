@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { CookieSettingsButton } from "@/components/analytics/CookieSettingsButton";
 import { PhoneLink } from "@/components/analytics/PhoneLink";
@@ -14,6 +14,9 @@ export async function Footer() {
   const nav = await getTranslations("nav");
   const contact = await getTranslations("contact");
   const tAria = await getTranslations("common.aria");
+  const locale = await getLocale();
+  // The Tartupak case study on ar4.ee, in the same language (English lives at the root there).
+  const creditHref = `https://ar4.ee${locale === "en" ? "" : `/${locale}`}/cases/tartupak`;
 
   const navLinks = [
     { href: "/products", label: nav("products") },
@@ -169,6 +172,12 @@ export async function Footer() {
               {t("terms")}
             </Link>
             <CookieSettingsButton className="text-[9px] font-bold tracking-[0.2em] text-white/70 uppercase transition-colors hover:text-brand-kraft" />
+            <p className="text-[9px] font-bold tracking-[0.2em] text-white/70 uppercase">
+              {t("credit")}:{" "}
+              <a href={creditHref} className="transition-colors hover:text-brand-kraft">
+                Artur Lubin
+              </a>
+            </p>
           </div>
         </div>
       </div>
